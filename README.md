@@ -1,6 +1,6 @@
 # Cloudflare Workers React Boilerplate
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mikeschlottig/summit-estates-premium-property-management-platform)
 
 A production-ready full-stack boilerplate for Cloudflare Workers, featuring a React frontend with shadcn/ui, Tailwind CSS, and a type-safe Durable Objects backend using Hono. Includes entities for users and chat boards with real-time messaging, pagination, CRUD operations, and indexing.
 
@@ -97,7 +97,7 @@ Deploy to Cloudflare Workers with SPA routing (assets served, API via `run_worke
    wrangler pages domain add yourdomain.com
    ```
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mikeschlottig/summit-estates-premium-property-management-platform)
 
 **Notes**:
 - Durable Objects use SQLite (auto-migrates).
