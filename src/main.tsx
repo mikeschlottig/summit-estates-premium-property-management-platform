@@ -13,6 +13,10 @@ import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
 import { ListingsPage } from '@/pages/ListingsPage'
+import { BlogPage } from '@/pages/BlogPage'
+import { AboutPage } from '@/pages/AboutPage'
+import { ContactPage } from '@/pages/ContactPage'
+import { InformationHubPage } from '@/pages/InformationHubPage'
 import { MainLayout } from '@/components/layout/MainLayout'
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
@@ -31,15 +35,19 @@ const router = createBrowserRouter([
       },
       {
         path: "about",
-        element: <div className="py-20 text-center">About Page Coming Soon</div>,
+        element: <AboutPage />,
       },
       {
         path: "blog",
-        element: <div className="py-20 text-center">Blog Page Coming Soon</div>,
+        element: <BlogPage />,
       },
       {
         path: "contact",
-        element: <div className="py-20 text-center">Contact Page Coming Soon</div>,
+        element: <ContactPage />,
+      },
+      {
+        path: "info",
+        element: <InformationHubPage />,
       }
     ]
   },

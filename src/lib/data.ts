@@ -15,6 +15,27 @@ export interface NavItem {
   label: string;
   href: string;
 }
+export interface BlogPost {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  date: string;
+  author: string;
+  category: string;
+  imageUrl: string;
+}
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  imageUrl: string;
+}
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
 export const SITE_CONFIG = {
   name: "Summit Estates",
   tagline: "Elevated Property Management in Southern Oregon",
@@ -32,7 +53,8 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Listings", href: "/listings" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" }
+  { label: "Contact", href: "/contact" },
+  { label: "Info Hub", href: "/info" }
 ];
 export const ALL_LISTINGS: Property[] = [
   {
@@ -112,6 +134,79 @@ export const ALL_LISTINGS: Property[] = [
   }
 ];
 export const FEATURED_PROPERTIES = ALL_LISTINGS.filter(p => p.featured);
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: "b1",
+    title: "Southern Oregon Real Estate Trends 2024",
+    excerpt: "Discover why the Rogue Valley remains one of the most desirable regions for new homeowners and investors alike.",
+    content: "The Southern Oregon real estate market is experiencing a unique shift in 2024. With a growing interest in remote work and sustainable living, areas like Ashland and Jacksonville are seeing increased demand for properties with acreage and high-speed connectivity. We analyze the key drivers behind this growth and what it means for the future of the valley.",
+    date: "May 12, 2024",
+    author: "James Wilson",
+    category: "Market Trends",
+    imageUrl: "https://images.unsplash.com/photo-1449156001935-d2863fb22690?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "b2",
+    title: "Maximizing Your Rental Property ROI",
+    excerpt: "Essential tips for property owners looking to increase their monthly yield while maintaining high tenant satisfaction.",
+    content: "Property management is more than just collecting rent. It's about strategic improvements and tenant retention. In this guide, we explore how small upgrades in energy efficiency and modern amenities can significantly boost your property's value and attract long-term, reliable tenants.",
+    date: "April 28, 2024",
+    author: "Sarah Jenkins",
+    category: "Management",
+    imageUrl: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "b3",
+    title: "The Best Neighborhoods in Medford for Families",
+    excerpt: "A deep dive into the school districts, parks, and community vibes of Medford's top residential areas.",
+    content: "Choosing a home is choosing a community. Medford offers a diverse range of neighborhoods, from the historic charm of the East Side to the modern developments in the hills. We've ranked the top five neighborhoods based on safety, proximity to Lithia Park, and school ratings.",
+    date: "April 15, 2024",
+    author: "Michael Chen",
+    category: "Local Guide",
+    imageUrl: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=800&q=80"
+  }
+];
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: "t1",
+    name: "James Wilson",
+    role: "Principal Broker & Founder",
+    bio: "With over 20 years in the Oregon real estate market, James leads Summit Estates with a vision for excellence and community growth.",
+    imageUrl: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "t2",
+    name: "Sarah Jenkins",
+    role: "Director of Property Management",
+    bio: "Sarah ensures every property under our care is maintained to the highest standards, focusing on owner peace of mind.",
+    imageUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "t3",
+    name: "Michael Chen",
+    role: "Senior Investment Advisor",
+    bio: "Michael helps our clients build robust real estate portfolios through data-driven insights and local market expertise.",
+    imageUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80"
+  }
+];
+export const FAQ_DATA: FAQItem[] = [
+  {
+    question: "What areas of Southern Oregon do you serve?",
+    answer: "We primarily serve the Rogue Valley, including Medford, Ashland, Jacksonville, Grants Pass, and Central Point."
+  },
+  {
+    question: "How do you screen potential tenants?",
+    answer: "Our screening process includes comprehensive credit checks, criminal background checks, employment verification, and previous rental history reviews."
+  },
+  {
+    question: "What are your management fees?",
+    answer: "Our fees are competitive and based on the type and number of properties. Contact us for a personalized quote tailored to your portfolio."
+  }
+];
+export const LEGAL_CONTENT = {
+  privacy: "At Summit Estates, we take your privacy seriously. We collect only the information necessary to provide our services and never sell your data to third parties. Our systems are secured with industry-standard encryption to protect your personal and financial information.",
+  terms: "By using our website and services, you agree to comply with all local and state real estate regulations. All listings are subject to availability and price changes without notice. Summit Estates is an Equal Housing Opportunity provider."
+};
 export const TESTIMONIALS = [
   {
     name: "Sarah Jenkins",

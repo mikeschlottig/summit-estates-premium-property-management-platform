@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Home } from 'lucide-react';
+import { Menu, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { NAV_ITEMS, SITE_CONFIG } from '@/lib/data';
 import { Button } from '@/components/ui/button';
@@ -23,20 +23,25 @@ export function Header() {
           </Link>
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                to={item.href}
-                className={cn(
-                  "text-sm font-medium transition-colors hover:text-forest-900",
-                  location.pathname === item.href ? "text-forest-900" : "text-muted-foreground"
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Button className="bg-forest-900 text-sand-500 hover:bg-forest-800">
-              Contact Us
+            {NAV_ITEMS.map((item) => {
+              const isActive = location.pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  className={cn(
+                    "text-sm font-medium transition-all relative py-1",
+                    isActive 
+                      ? "text-forest-900 after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-forest-900" 
+                      : "text-muted-foreground hover:text-forest-900"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Button className="bg-forest-900 text-sand-500 hover:bg-forest-800" asChild>
+              <Link to="/contact">Contact Us</Link>
             </Button>
           </nav>
           {/* Mobile Nav */}
@@ -49,21 +54,26 @@ export function Header() {
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <nav className="flex flex-col gap-6 mt-12">
-                  {NAV_ITEMS.map((item) => (
-                    <Link
-                      key={item.href}
-                      to={item.href}
-                      onClick={() => setIsOpen(false)}
-                      className={cn(
-                        "text-lg font-medium transition-colors",
-                        location.pathname === item.href ? "text-forest-900" : "text-muted-foreground"
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                  <Button className="bg-forest-900 text-sand-500 mt-4">
-                    Contact Us
+                  {NAV_ITEMS.map((item) => {
+                    const isActive = location.pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        to={item.href}
+                        onClick={() => setIsOpen(false)}
+                        className={cn(
+                          "text-lg font-medium transition-colors p-2 rounded-lg",
+                          isActive 
+                            ? "bg-sand-100 text-forest-900" 
+                            : "text-muted-foreground hover:bg-sand-50"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                  <Button className="bg-forest-900 text-sand-500 mt-4" asChild onClick={() => setIsOpen(false)}>
+                    <Link to="/contact">Contact Us</Link>
                   </Button>
                 </nav>
               </SheetContent>
