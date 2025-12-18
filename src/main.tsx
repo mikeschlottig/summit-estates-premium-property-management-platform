@@ -12,17 +12,38 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
-
+import { ListingsPage } from '@/pages/ListingsPage'
+import { MainLayout } from '@/components/layout/MainLayout'
 const queryClient = new QueryClient();
-
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <HomePage />,
+    element: <MainLayout />,
     errorElement: <RouteErrorBoundary />,
+    children: [
+      {
+        index: true,
+        element: <HomePage />,
+      },
+      {
+        path: "listings",
+        element: <ListingsPage />,
+      },
+      {
+        path: "about",
+        element: <div className="py-20 text-center">About Page Coming Soon</div>,
+      },
+      {
+        path: "blog",
+        element: <div className="py-20 text-center">Blog Page Coming Soon</div>,
+      },
+      {
+        path: "contact",
+        element: <div className="py-20 text-center">Contact Page Coming Soon</div>,
+      }
+    ]
   },
 ]);
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
@@ -32,4 +53,3 @@ createRoot(document.getElementById('root')!).render(
     </QueryClientProvider>
   </StrictMode>,
 )
-   
